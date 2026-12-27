@@ -6,7 +6,7 @@ Tabel, statistik og runder for vores FPL Draft-liga. En enkel side uden byggetri
 - `scripts/update.mjs` henter nye runder fra FPL Draft og skriver `site/data.json`.
 - `data/` er de gemte runder, så hver runde kun hentes én gang.
 - `config/` har pointreglerne.
-- `.github/workflows/side.yml` henter point hver time, mens der spilles kampe, og lægger siden på GitHub Pages.
+- `.github/workflows/side.yml` henter point hver halve time, mens der spilles kampe, og lægger siden på GitHub Pages.
 
 Holdene har numrene 1 til 9 i stedet for deres FPL-numre, og ligaens nummer ligger som hemmeligheden `LEAGUE_ID` i GitHub. Så kan ingen slå folks navne op herfra.
 - `art/` tegner hovederne og titlen.

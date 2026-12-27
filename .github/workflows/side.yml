@@ -4,7 +4,9 @@ name: Opdater siden
 # Går noget galt, stopper kørslen, og siden bliver stående med de seneste gemte tal.
 on:
   schedule:
-    - cron: '23 7,11-22 * * *' # UTC: om morgenen og hver time mens der spilles kampe
+    # UTC: om morgenen og hver halve time, mens der spilles kampe. GitHub springer indimellem en kørsel over.
+    - cron: '7 7 * * *'
+    - cron: '7,37 11-22 * * *'
   workflow_dispatch: # knappen "Run workflow"
   push:
     branches: [main]
