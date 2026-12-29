@@ -198,7 +198,7 @@ const page=d=>{
   setInterval(()=>{if(document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     all('.tie').forEach(box=>{const f=[...box.children],n=f.length,k=f.findIndex(x=>x.className==='p0');f.forEach((x,j)=>x.className='p'+(j-k-1+2*n)%n);
       [...box.parentElement.querySelectorAll('.turn>span')].forEach((x,j)=>x.className=j===(k+1)%n?'on':'')})},3500);
-  const half=(cls,label,list,up)=>`<div class="${cls}"><p>${label}</p><h3>${list.map(s=>`<span>${name[s.id]}</span>`).join('')}</h3><strong>${list[0].pts}<small> P</small></strong><div class="heads n${Math.min(list.length,3)}">${list.map(s=>`<span>${up?crown:spoon}${head(s.id)}</span>`).join('')}</div></div>`;
+  const half=(cls,label,list,up)=>`<div class="${cls}"><p>${label}</p><h3>${list.length>3?`<span>${list.length} hold</span>`:list.map(s=>`<span>${name[s.id]}</span>`).join('')}</h3><strong>${list[0].pts}<small> P</small></strong><div class="heads n${Math.min(list.length,3)}">${list.slice(0,3).map(s=>`<span>${up?crown:spoon}${head(s.id)}</span>`).join('')}</div></div>`;
   const draw=()=>{const season=at<0,i=season?latest:at,r=d.rounds[i],view=season?d:roundView(i);
     picks.forEach(f=>f());drawTable(view,i,season);drawCats(view,r,season);
     const one=d.rounds[seen],p=one.provisional;drawPlayers(one);

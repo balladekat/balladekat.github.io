@@ -68,7 +68,9 @@ const motw = r => playersIn(r, false).sort((a, b) => b.diff - a.diff)[0];
 const top = (list, f) => { const best = Math.max(...list.map(f)); return list.filter(p => f(p) === best); };
 const players = r => ({ hero: top(playersIn(r, false), p => p.pts), flop: top(playersIn(r, false), p => -p.diff), bench: top(playersIn(r, true), p => p.pts).filter(p => p.pts > 0) });
 const managers = league.teams.map(t => ({ id: t.id, name: names[t.id] ?? t.name, icon: existsSync(at(`site/icons/${t.id}.svg`)) }));
-const rounds = readdirSync(at('data/rounds/')).map(f => read('data/rounds/' + f)).sort((a, b) => a.gw - b.gw).map(r => ({
+const rounds = readdirSync(at('data/rounds/')).map(f => read('data/rounds/' + f)).sort((a, b) => a.gw - b.gw)
+  // a new round shows once the first player in any lineup has played, not at the deadline when everyone has 0
+  .filter(r => !r.provisional || r.teams.some(t => t.picks.some(p => p.stats.minutes > 0))).map(r => ({
   gw: r.gw, provisional: r.provisional, motw: motw(r), players: players(r),
   scores: r.teams.map(t => {
     const total = (bench, f) => t.picks.filter(p => (p.slot > 11) === bench).reduce((n, p) => n + f(p), 0);
