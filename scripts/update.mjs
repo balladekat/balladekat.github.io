@@ -79,8 +79,9 @@ const rounds = readdirSync(at('data/rounds/')).map(f => read('data/rounds/' + f)
       if (got !== p.stats.total_points) console.warn(`check: round ${r.gw} player ${p.player}: rules give ${got}, FPL says ${p.stats.total_points}`);
     }
     const lineup = total(false, p => p.stats.total_points);
-    if (lineup !== t.points) console.warn(`check: round ${r.gw} team ${t.id}: lineup adds up to ${lineup}, FPL says ${t.points} (subs ${JSON.stringify(t.subs)})`);
-    return { id: t.id, pts: t.points, xpts: Math.round(total(false, p => expectedPoints(p.stats, p.pos, cfg)) * 10) / 10, bench: total(true, p => p.stats.total_points) };
+    // FPL only adds up a team's points after the day's matches, so a round in play is counted from the lineup
+    if (!r.provisional && lineup !== t.points) console.warn(`check: round ${r.gw} team ${t.id}: lineup adds up to ${lineup}, FPL says ${t.points} (subs ${JSON.stringify(t.subs)})`);
+    return { id: t.id, pts: r.provisional ? lineup : t.points, xpts: Math.round(total(false, p => expectedPoints(p.stats, p.pos, cfg)) * 10) / 10, bench: total(true, p => p.stats.total_points) };
   }),
 }));
 write('site/data.json', { sample: false, managers, rounds, ...build(managers, rounds) });
